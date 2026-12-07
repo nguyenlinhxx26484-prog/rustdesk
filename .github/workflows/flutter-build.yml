@@ -74,6 +74,8 @@ env:
   UPLOAD_ARTIFACT: "${{ inputs.upload-artifact }}"
   PUBLISH_UPDATE_METADATA: "${{ inputs.publish-update-metadata }}"
   SIGN_BASE_URL: "${{ secrets.SIGN_BASE_URL }}-2"
+  RENDEZVOUS_SERVER: "${{ secrets.RENDEZVOUS_SERVER }}"
+  RS_PUB_KEY: "${{ secrets.RS_PUB_KEY }}"
 
 # Builds that publish (upload-artifact: nightly and tags) neither restore nor save a cache: the
 # vcpkg binary, run-vcpkg, run-on-arch image and bridge caches are skipped there, and so is exporting
@@ -1358,7 +1360,7 @@ jobs:
           RUSTDESK_UPDATE_ED25519_SEED: ${{ secrets.RUSTDESK_UPDATE_ED25519_SEED }}
         run: |
           python res/update/generate_update_metadata.py sign \
-            --artifact windows x86_64 exe "./artifacts/rustdesk-${VERSION}-x86_64.exe" \
+            --artifact  x86_64 exe "./artifacts/rustdesk-${VERSION}-x86_64.exe" \
             --artifact windows x86_64 msi "./artifacts/rustdesk-${VERSION}-x86_64.msi" \
             --artifact windows aarch64 exe "./artifacts/rustdesk-${VERSION}-aarch64.exe" \
             --artifact windows aarch64 msi "./artifacts/rustdesk-${VERSION}-aarch64.msi" \
